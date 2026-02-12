@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Class 5B.WB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;background:#050817;color:#fff;font-family:Segoe UI;overflow:hidden}
+header{text-align:center;padding:15px;border-bottom:2px solid cyan;background:#080b22}
+h1{margin:0;color:cyan}
+#app{display:flex;height:100vh}
+#menu{width:30%;background:#0c1033;padding:10px;overflow-y:auto}
+#menu button{width:100%;margin:5px 0;padding:12px;background:#151a44;border:2px solid cyan;color:white;border-radius:10px;font-weight:bold}
+#view{flex:1;padding:10px;overflow-y:auto}
+.card{background:#12183f;padding:15px;border-radius:15px;border:2px solid cyan;margin-bottom:15px}
+input,select{width:100%;padding:10px;margin:5px 0;background:#000;border:2px solid cyan;color:white;border-radius:10px}
+#bg{position:absolute;left:50%;top:-100px;transform:translateX(-50%);opacity:.05;font-size:40px;animation:fall 15s linear infinite}
+@keyframes fall{to{top:120%}}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 Class 5B.WB</h1>
+<small>--by FARID--</small>
+</header>
+<div id="app">
+<div id="menu">
+<button onclick="home()">🏠 HOME</button>
+<button onclick="ketua()">👑 KETUA</button>
+<button onclick="bersih()">🧹 KEBERSIHAN</button>
+<button onclick="aman()">🛡️ KEAMANAN</button>
+<button onclick="murid()">👦 MURID</button>
+<button onclick="aow()">🔐 AOW</button>
+</div>
+<div id="view">
+<div id="bg">welcome to class 5b • welcome to class 5b •</div>
+</div>
+</div>
+
+<script>
+const PASS="5B-ADMIN";
+
+const defaultData={
+ketua:"Abraham",
+wakil:"Naomi",
+kebersihan:["Farid","Tania"],
+keamanan:["Eyza","Caca"],
+gender:{Farid:"laki laki",Tania:"perempuan",Abraham:"laki laki",Naomi:"perempuan",Eyza:"laki laki",Caca:"perempuan"},
+murid:["Adrian","Eyza","Alaric","Arza","Citra","Daffa","Delis","Deswita","Bintang","Caca","Fanny","Fasha","Ganes","Gisel","Grace","Harun","Zikri","Naomi","Kevin","Tania","Taher","Abraham","Farid","Deva","Umai","Wafiq","Noval","Rangga","Salsa"]
+};
+
+let data = JSON.parse(localStorage.getItem("CLASS5B")) || defaultData;
+
+function save(){
+localStorage.setItem("CLASS5B",JSON.stringify(data));
+}
+
+function home(){
+view.innerHTML=`<div class='card'><h2>Welcome to Class 5B</h2>Solid & Kompak🔥</div>`
+}
+function ketua(){
+view.innerHTML=`<div class='card'>👑 Ketua: ${data.ketua}<br>👥 Wakil: ${data.wakil}</div>`
+}
+function bersih(){
+view.innerHTML=`<div class='card'>🧹 ${data.kebersihan.join("<br>")}</div>`
+}
+function aman(){
+view.innerHTML=`<div class='card'>🛡️ ${data.keamanan.join("<br>")}</div>`
+}
+function murid(){
+view.innerHTML=`<div class='card'>${data.murid.join("<br>")}</div>`
+}
+function aow(){
+view.innerHTML=`<div class='card'>
+<input id=n placeholder="Nama">
+<select id=g><option>laki laki</option><option>perempuan</option></select>
+<input id=p type=password placeholder="Password">
+<button onclick=login()>LOGIN</button>
+<div id=m></div>
+</div>`
+}
+function login(){
+let name=n.value,gen=g.value,pass=p.value;
+if(!data.gender[name]){m.innerHTML="❌ Nama salah";return}
+if(data.gender[name]!=gen){m.innerHTML="⚠️ Gender salah";return}
+if(pass!=PASS){m.innerHTML="🔒 Password salah";return}
+
+view.innerHTML=`<div class='card'>
+<input id=add placeholder="Tambah murid">
+<button onclick="data.murid.push(add.value);save()">➕ Tambah</button>
+<input id=del placeholder="Hapus murid">
+<button onclick="data.murid=data.murid.filter(x=>x!=del.value);save()">❌ Hapus</button>
+<input id=kt placeholder="Ketua baru">
+<button onclick="data.ketua=kt.value;save()">👑 Set Ketua</button>
+<input id=wk placeholder="Wakil baru">
+<button onclick="data.wakil=wk.value;save()">👥 Set Wakil</button>
+</div>`
+}
+home()
+</script>
+</script>
+</body>
+</html>
