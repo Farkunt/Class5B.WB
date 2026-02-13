@@ -1,2 +1,2 @@
-# Class5B.WB
+# Class.WB
 Hshs
